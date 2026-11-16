@@ -1,6 +1,7 @@
 import heroImage from "@/assets/hero-bg.webp";
-import ministryLogo from "@/assets/ministry-of-youth-logo.webp";
-import azerbaijanLogo from "@/assets/azerbaijan-logo.webp";
+// import ministryLogo from "@/assets/ministry-of-youth-logo.webp";
+// import azerbaijanLogo from "@/assets/azerbaijan-logo.webp";
+import staLogo from "@/assets/sta-logo.png";
 import shahdagLogo from "@/assets/shahdag-logo.webp";
 import ismfLogo from "@/assets/ismf-logo.webp";
 import azSportsLogo from "@/assets/az-sports-logo.webp";
@@ -12,13 +13,18 @@ const sponsors = [
     name: "ISMF",
     logo: ismfLogo,
   },
-  {
-    name: "Ministry",
-    logo: ministryLogo,
-  },
+  // Hidden for now; uncomment to show the Ministry of Youth and Sport logo again.
+  // {
+  //   name: "Ministry",
+  //   logo: ministryLogo,
+  // },
   {
     name: "Azerbaijan Winter Sports",
     logo: azSportsLogo,
+  },
+  {
+    name: "STA",
+    logo: staLogo,
   },
   {
     name: "Shahdag",
@@ -28,11 +34,13 @@ const sponsors = [
     name: "PGI",
     logo: pgiLogo,
     className: "dark:invert",
+    sizeClassName: "h-7 md:h-11",
   },
-  {
-    name: "Azerbaijan Olympic",
-    logo: azerbaijanLogo,
-  },
+  // Hidden for now; uncomment to show the Azerbaijan Olympic Committee logo again.
+  // {
+  //   name: "Azerbaijan Olympic",
+  //   logo: azerbaijanLogo,
+  // },
 ];
 
 const Hero = () => {
@@ -68,7 +76,7 @@ const Hero = () => {
               <img
                 src={sponsor.logo}
                 alt={sponsor.name}
-                className={`h-10 md:h-16 w-auto object-contain ${sponsor.className ?? ""}`}
+                className={`${sponsor.sizeClassName ?? "h-10 md:h-16"} w-auto object-contain ${sponsor.className ?? ""}`}
               />
             </div>
           ))}

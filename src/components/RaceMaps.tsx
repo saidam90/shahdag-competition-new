@@ -1,15 +1,15 @@
 import { useState } from "react";
-import sprint from "@/assets/sprints/sprint.jpeg";
-import sprintElevation from "@/assets/sprints/sprint-elevation.jpeg";
-import mixedRelay from "@/assets/sprints/mixed-relay.jpeg";
-import mixedRelayElevation from "@/assets/sprints/mixed-relay-elevation.jpeg";
-import teamRace from "@/assets/sprints/team-race.jpeg";
-import teamRaceMenElevation from "@/assets/sprints/team-race-men-elevation.jpeg";
-import teamRaceWomenElevation from "@/assets/sprints/team-race-women-elevation.jpeg";
-import individualRace from "@/assets/sprints/individual-race.jpeg";
-import individualRaceElevation from "@/assets/sprints/individual-race-elevation.jpeg";
-import vertical from "@/assets/sprints/vertical.jpeg";
-import verticalElevation from "@/assets/sprints/vertical-elevation.jpeg";
+import sprint from "@/assets/sprints/Sprint Race.png";
+import sprintElevation from "@/assets/sprints/Sprint.png";
+import mixedRelay from "@/assets/sprints/Mixed Relay.png";
+import mixedRelayElevation from "@/assets/sprints/Mixed-Relay.png";
+import teamRace from "@/assets/sprints/Team race.png";
+import teamRaceMenElevation from "@/assets/sprints/Team-Race-Men.png";
+import teamRaceWomenElevation from "@/assets/sprints/Team-Race-Women.png";
+import individualRace from "@/assets/sprints/Individual_Race.png";
+import individualRaceElevation from "@/assets/sprints/Individual.png";
+import vertical from "@/assets/sprints/Vertical_Race.png";
+import verticalElevation from "@/assets/sprints/Vertical.png";
 
 type RaceMap = { src: string; alt: string };
 
@@ -104,13 +104,12 @@ const RaceMaps = () => {
                   {category.title}
                 </h3>
 
-                {/* Maps Display - Side by Side */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Maps Display - stacked, each full width */}
+                <div className="flex flex-col gap-6">
                   {category.maps.map((map) => (
                     <div
                       key={map.src}
-                      // An odd one out (Team's third image) sits centred.
-                      className="overflow-hidden bg-white lg:last:odd:col-span-2 lg:last:odd:justify-self-center lg:last:odd:w-[calc(50%-0.75rem)]"
+                      className="overflow-hidden bg-white"
                     >
                       <img
                         src={map.src}

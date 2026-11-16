@@ -13,22 +13,14 @@ const FAQ = () => {
       answer: (
         <>
           <p className="mb-4">
-            You can check whether you need a visa to Azerbaijan based on your
-            country by visiting{" "}
-            <a
-              href="https://evisa.gov.az/en/countries"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline font-medium"
-            >
-              this link
-            </a>
-            .
+            A printed visa is required to enter Azerbaijan. Please submit your
+            visa application at least 7 working days before travel. Standard
+            visa processing takes approximately 3 working days. Urgent visa
+            processing takes 3 hours.
           </p>
-          <p>
-            If a visa is required, you can obtain an e-visa for 26 USD (22.98
-            EUR) within 3 days. Urgent visas can be processed in as little as 3
-            hours for a fee of 60 USD (55.15 EUR). Apply here:{" "}
+          <p className="mb-4">
+            Please refer to the following website for visa requirements and the
+            application form:{" "}
             <a
               href="https://evisa.gov.az/en/"
               target="_blank"
@@ -36,6 +28,33 @@ const FAQ = () => {
               className="text-primary hover:underline font-medium"
             >
               https://evisa.gov.az/en/
+            </a>
+          </p>
+          <p>
+            For additional information, please contact:{" "}
+            <a
+              href="mailto:office@wintersports.az"
+              className="text-primary hover:underline font-medium"
+            >
+              office@wintersports.az
+            </a>
+          </p>
+          <h4 className="font-semibold mt-6 mb-2">Radio and drones</h4>
+          <p className="mb-4">
+            For teams travelling with radios or other equipment that may require
+            a customs declaration, the necessary forms can be completed online 2
+            months before arrival.
+          </p>
+          <p>
+            Declaration forms for radios and other regulated equipment can be
+            completed through the following portal:{" "}
+            <a
+              href="https://e.customs.gov.az/for-individuals"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary hover:underline font-medium"
+            >
+              https://e.customs.gov.az/for-individuals
             </a>
           </p>
         </>

@@ -38,10 +38,30 @@ const Transportation = () => {
                 and enjoy a <span className="font-semibold">30% discount</span>{" "}
                 using the promo code{" "}
                 <span className="inline-block bg-primary/10 text-primary px-2 py-0.5 rounded font-mono font-bold">
-                  AZALWINTER2026
+                  AZALWINTER2027
                 </span>
                 .
               </p>
+              <ul className="text-base space-y-1 text-muted-foreground">
+                <li>
+                  <span className="font-semibold text-foreground">
+                    Sales period:
+                  </span>{" "}
+                  23 Nov 2026 – 20 Mar 2027
+                </li>
+                <li>
+                  <span className="font-semibold text-foreground">
+                    Travel period:
+                  </span>{" "}
+                  01 Mar 2027 – 20 Mar 2027
+                </li>
+                <li>
+                  <span className="font-semibold text-foreground">
+                    Network:
+                  </span>{" "}
+                  To/from Baku, round trip only
+                </li>
+              </ul>
             </div>
 
             <div className="border-t border-border pt-6">

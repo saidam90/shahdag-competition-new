@@ -29,7 +29,7 @@ const Welcome = () => {
           </div>
           <div className="rounded-2xl overflow-hidden shadow-2xl w-full md:w-auto animate-fade-in-right hover:scale-105 transition-transform duration-500">
             <img
-              srcSet={`${winnersImageSmall} 800w, ${winnersImageMedium} 1200w, ${winnersImage} 3000w`}
+              srcSet={`${winnersImageSmall} 800w, ${winnersImageMedium} 1200w, ${winnersImage} 1680w`}
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 800px, 1200px"
               src={winnersImage}
               alt="Ski mountaineering competition"
@@ -43,7 +43,7 @@ const Welcome = () => {
           <div className="bg-card rounded-xl overflow-hidden text-center group hover:shadow-2xl transition-all duration-300 animate-fade-in-up animation-delay-100">
             <div className="overflow-hidden">
               <img
-                srcSet={`${thrillImageSmall} 800w, ${thrillImageMedium} 1200w, ${thrillImage} 2343w`}
+                srcSet={`${thrillImageSmall} 800w, ${thrillImageMedium} 1200w, ${thrillImage} 1680w`}
                 sizes="(max-width: 768px) 100vw, 766px"
                 src={thrillImage}
                 alt="Join the thrill"
@@ -65,7 +65,7 @@ const Welcome = () => {
           <div className="bg-card rounded-xl overflow-hidden text-center group hover:shadow-2xl transition-all duration-300 animate-fade-in-up animation-delay-200">
             <div className="overflow-hidden">
               <img
-                srcSet={`${gloryImageSmall} 800w, ${gloryImageMedium} 1200w, ${gloryImage} 2342w`}
+                srcSet={`${gloryImageSmall} 800w, ${gloryImageMedium} 1200w, ${gloryImage} 1680w`}
                 sizes="(max-width: 768px) 100vw, 766px"
                 src={gloryImage}
                 alt="Compete for glory"

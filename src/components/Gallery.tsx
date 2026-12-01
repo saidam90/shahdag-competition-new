@@ -13,6 +13,13 @@ const galleryImages = Object.keys(images)
   .sort((a, b) => Number(isMedia(b)) - Number(isMedia(a)) || a.localeCompare(b))
   .map((path) => images[path]);
 
+// Per-photo crop position (default: center) for shots whose subject is off-center
+const objectPositions: Record<string, string> = {
+  media_67842384_67442794_compressed: "50% 85%",
+};
+const positionFor = (src: string) =>
+  Object.entries(objectPositions).find(([name]) => src.includes(name))?.[1];
+
 const Gallery = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
@@ -63,6 +70,7 @@ const Gallery = () => {
               src={galleryImages[currentIndex]}
               alt={`Gallery image ${currentIndex + 1}`}
               className="w-full h-[400px] md:h-[600px] object-cover"
+              style={{ objectPosition: positionFor(galleryImages[currentIndex]) }}
               loading="lazy"
             />
 
@@ -107,6 +115,7 @@ const Gallery = () => {
                   src={image}
                   alt={`Thumbnail ${index + 1}`}
                   className="w-20 h-20 object-cover"
+                  style={{ objectPosition: positionFor(image) }}
                 />
               </button>
             ))}

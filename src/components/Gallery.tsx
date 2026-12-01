@@ -2,11 +2,16 @@ import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "./ui/button";
 
-const images = import.meta.glob("@/assets/gallery/*.webp", {
+const images = import.meta.glob("@/assets/gallery/*.{webp,jpg,jpeg,png}", {
   eager: true,
   import: "default",
-});
-const galleryImages = Object.values(images) as string[];
+}) as Record<string, string>;
+
+// Newer "media_*" uploads first, then the older photos
+const isMedia = (path: string) => /\/media_[^/]*$/.test(path);
+const galleryImages = Object.keys(images)
+  .sort((a, b) => Number(isMedia(b)) - Number(isMedia(a)) || a.localeCompare(b))
+  .map((path) => images[path]);
 
 const Gallery = () => {
   const [currentIndex, setCurrentIndex] = useState(0);

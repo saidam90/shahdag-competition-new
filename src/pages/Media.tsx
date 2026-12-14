@@ -23,9 +23,34 @@ const Media = () => {
       ),
     },
     {
-      title: "Drones & location filming",
+      title: "Drones, radios & location filming",
       icon: Video,
-      text: "Media accreditation does not cover drone use or filming at specific locations, so these need a separate application. Drone approval can take up to two months, so please apply early.",
+      text: (
+        <>
+          <p className="mb-4">
+            Media accreditation does not cover drone use or filming at specific
+            locations, so these need a separate application. Drone approval can
+            take up to two months, so please apply early.
+          </p>
+          <p className="mb-4">
+            For teams travelling with radios or other equipment that may require
+            a customs declaration, the necessary forms can be completed online 2
+            months before arrival.
+          </p>
+          <p>
+            Declaration forms for radios and other regulated equipment can be
+            completed through the following portal:{" "}
+            <a
+              href="https://e.customs.gov.az/for-individuals"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary hover:underline font-medium break-all"
+            >
+              https://e.customs.gov.az/for-individuals
+            </a>
+          </p>
+        </>
+      ),
     },
     {
       title: "Contact",
@@ -78,7 +103,7 @@ const Media = () => {
                       {guideline.title}
                     </h2>
                   </div>
-                  <p className="text-lg text-foreground">{guideline.text}</p>
+                  <div className="text-lg text-foreground">{guideline.text}</div>
                 </div>
               );
             })}

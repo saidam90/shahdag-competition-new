@@ -39,24 +39,6 @@ const FAQ = () => {
               office@wintersports.az
             </a>
           </p>
-          <h4 className="font-semibold mt-6 mb-2">Radio and drones</h4>
-          <p className="mb-4">
-            For teams travelling with radios or other equipment that may require
-            a customs declaration, the necessary forms can be completed online 2
-            months before arrival.
-          </p>
-          <p>
-            Declaration forms for radios and other regulated equipment can be
-            completed through the following portal:{" "}
-            <a
-              href="https://e.customs.gov.az/for-individuals"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline font-medium"
-            >
-              https://e.customs.gov.az/for-individuals
-            </a>
-          </p>
         </>
       ),
     },
@@ -122,22 +104,6 @@ const FAQ = () => {
             >
               reservations@shahdag.az
             </a>
-          </p>
-        </>
-      ),
-    },
-    {
-      question: "What are the guidelines for media?",
-      answer: (
-        <>
-          <p className="mb-4">
-            Please submit your accreditation application at least 30 working
-            days before your trip.
-          </p>
-          <p>
-            Media accreditation does not cover drone use or filming at specific
-            locations, so these need a separate application. Drone approval can
-            take up to two months, so please apply early.
           </p>
         </>
       ),

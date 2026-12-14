@@ -29,8 +29,7 @@ const Media = () => {
         <>
           <p className="mb-4">
             Media accreditation does not cover drone use or filming at specific
-            locations, so these need a separate application. Drone approval can
-            take up to two months, so please apply early.
+            locations, so these need a separate application.
           </p>
           <p className="mb-4">
             For teams travelling with radios or other equipment that may require
@@ -48,6 +47,9 @@ const Media = () => {
             >
               https://e.customs.gov.az/for-individuals
             </a>
+          </p>
+          <p className="mt-4">
+            Drone approval can take up to two months, so please apply early.
           </p>
         </>
       ),

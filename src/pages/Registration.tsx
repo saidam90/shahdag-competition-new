@@ -22,9 +22,9 @@ const Registration = () => {
           Register in the ISMF Shahdag App
         </h1>
         <p className="text-lg text-foreground mb-10">
-          Download the official ISMF Shahdag app to register for the
-          championships, book your transfer between Baku Airport and Shahdag,
-          and keep everything for your trip in one place.
+          Download the official ISMF Shahdag app to book your transfer between
+          Baku Airport and Shahdag, get your accreditation and keep everything
+          for your trip in one place!
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">

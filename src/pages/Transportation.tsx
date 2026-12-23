@@ -47,7 +47,7 @@ const Transportation = () => {
                   <span className="font-semibold text-foreground">
                     Sales period:
                   </span>{" "}
-                  23 Nov 2026 – 20 Mar 2027
+                  23 Dec 2026 – 20 Mar 2027
                 </li>
                 <li>
                   <span className="font-semibold text-foreground">

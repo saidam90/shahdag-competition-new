@@ -61,14 +61,24 @@ const Location = () => {
     setScale(1);
   };
 
-  const handleWheel = (e: React.WheelEvent) => {
-    e.preventDefault();
-    if (e.deltaY < 0) {
-      handleZoomIn();
-    } else {
-      handleZoomOut();
-    }
-  };
+  // React's onWheel is passive, so preventDefault() there is ignored (and warns).
+  // Attach a non-passive listener instead. Only zoom on trackpad pinch or
+  // Ctrl/Cmd + scroll, so a plain scroll over the map still scrolls the page.
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      if (e.deltaY < 0) {
+        handleZoomIn();
+      } else {
+        handleZoomOut();
+      }
+    };
+    container.addEventListener("wheel", onWheel, { passive: false });
+    return () => container.removeEventListener("wheel", onWheel);
+  }, []);
 
   const getPinchDistance = (touches: React.TouchList) => {
     const dx = touches[0].clientX - touches[1].clientX;
@@ -171,7 +181,6 @@ const Location = () => {
               onMouseMove={(e) => moveDrag(e.clientX, e.clientY)}
               onMouseUp={endDrag}
               onMouseLeave={endDrag}
-              onWheel={handleWheel}
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}

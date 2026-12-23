@@ -11,6 +11,7 @@ import Accommodation from "./Accommodation";
 import Gear from "./Gear";
 import RaceMaps from "@/components/RaceMaps";
 import Transportation from "./Transportation";
+import Registration from "./Registration";
 import Media from "./Media";
 
 const Index = () => {
@@ -24,6 +25,7 @@ const Index = () => {
       <RaceMaps />
       <Accommodation />
       <Transportation />
+      <Registration />
       <Gear />
       {/* <Video /> */}
       <Gallery />

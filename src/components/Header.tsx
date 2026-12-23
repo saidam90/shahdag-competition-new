@@ -14,6 +14,7 @@ const Header = () => {
     { href: "/#race-maps", label: "Race Maps" },
     { href: "/#accommodation", label: "Accommodation" },
     { href: "/#transportation", label: "Travel" },
+    { href: "/#registration", label: "Registration" },
     { href: "/#gear", label: "Gear" },
     { href: "/#media", label: "Media" },
     { href: "/#faq", label: "FAQ" },

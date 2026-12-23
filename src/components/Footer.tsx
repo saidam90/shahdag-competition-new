@@ -65,6 +65,14 @@ const Footer = () => {
               </li>
               <li>
                 <a
+                  href="#registration"
+                  className="hover:text-primary-foreground transition-colors"
+                >
+                  Registration
+                </a>
+              </li>
+              <li>
+                <a
                   href="#location"
                   className="hover:text-primary-foreground transition-colors"
                 >

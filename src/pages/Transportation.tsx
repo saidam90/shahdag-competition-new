@@ -164,7 +164,7 @@ const Transportation = () => {
           {(() => {
             const playBadge = (
               <>
-                <svg viewBox="0 0 24 26" className="shrink-0 w-6 h-6 sm:w-8 sm:h-8" aria-hidden="true">
+                <svg viewBox="0 0 24 26" className="shrink-0 w-5 h-5 sm:w-7 sm:h-7" aria-hidden="true">
                   <polygon points="1,1 13,13 1,25" fill="#2FB6F0" />
                   <polygon points="1,1 17.5,10.2 13,13" fill="#3BCB7A" />
                   <polygon points="13,13 17.5,15.8 1,25" fill="#EA4335" />

@@ -21,6 +21,8 @@ const sponsors = [
   {
     name: "STA",
     logo: staLogo,
+    // Pull the Winter Sports Federation logo a little closer
+    wrapperClassName: "-mr-2 md:-mr-4",
   },
   {
     name: "Azerbaijan Winter Sports",
@@ -73,7 +75,10 @@ const Hero = () => {
         {/* Sponsor Logos */}
         <div className="flex flex-wrap items-center justify-center gap-4 md:gap-8 mb-8 md:mb-12">
           {sponsors.map((sponsor) => (
-            <div key={sponsor.name} className="p-1 md:p-2">
+            <div
+              key={sponsor.name}
+              className={`p-1 md:p-2 ${sponsor.wrapperClassName ?? ""}`}
+            >
               <img
                 src={sponsor.logo}
                 alt={sponsor.name}

@@ -19,12 +19,13 @@ const sponsors = [
   //   logo: ministryLogo,
   // },
   {
-    name: "Azerbaijan Winter Sports",
-    logo: azSportsLogo,
-  },
-  {
     name: "STA",
     logo: staLogo,
+  },
+  {
+    name: "Azerbaijan Winter Sports",
+    logo: azSportsLogo,
+    sizeClassName: "h-14 md:h-24",
   },
   {
     name: "Shahdag",

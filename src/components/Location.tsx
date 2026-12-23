@@ -1,17 +1,53 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MapPin, Download, ZoomIn, ZoomOut, Maximize2 } from "lucide-react";
 import shahdagMap from "@/assets/shahdag-map.webp";
 import { Button } from "@/components/ui/button";
 
 const Location = () => {
   const [scale, setScale] = useState(1);
-  const [isDragging, setIsDragging] = useState(false);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
   const [initialPinchDistance, setInitialPinchDistance] = useState<
     number | null
   >(null);
   const [initialPinchScale, setInitialPinchScale] = useState(1);
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const dragStart = useRef({ x: 0, y: 0 });
+  const containerRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  const isZoomed = scale > 1;
+
+  // Keep the map inside the frame: it can only move as far as its zoomed edges allow.
+  const clamp = (x: number, y: number, s: number) => {
+    const container = containerRef.current;
+    const img = imgRef.current;
+    if (!container || !img || s <= 1) return { x: 0, y: 0 };
+    const maxX = Math.max(0, (img.offsetWidth * s - container.clientWidth) / 2);
+    const maxY = Math.max(0, (img.offsetHeight * s - container.clientHeight) / 2);
+    return {
+      x: Math.min(maxX, Math.max(-maxX, x)),
+      y: Math.min(maxY, Math.max(-maxY, y)),
+    };
+  };
+
+  useEffect(() => {
+    setPosition((prev) => clamp(prev.x, prev.y, scale));
+  }, [scale]);
+
+  const startDrag = (clientX: number, clientY: number) => {
+    if (!isZoomed) return;
+    setIsDragging(true);
+    dragStart.current = { x: clientX - position.x, y: clientY - position.y };
+  };
+
+  const moveDrag = (clientX: number, clientY: number) => {
+    if (!isDragging) return;
+    setPosition(
+      clamp(clientX - dragStart.current.x, clientY - dragStart.current.y, scale)
+    );
+  };
+
+  const endDrag = () => setIsDragging(false);
 
   const handleZoomIn = () => {
     setScale((prev) => Math.min(prev + 0.25, 3));
@@ -19,32 +55,10 @@ const Location = () => {
 
   const handleZoomOut = () => {
     setScale((prev) => Math.max(prev - 0.25, 1));
-    if (scale <= 1.25) {
-      setPosition({ x: 0, y: 0 });
-    }
   };
 
   const handleReset = () => {
     setScale(1);
-    setPosition({ x: 0, y: 0 });
-  };
-
-  const handleMouseDown = (e: React.MouseEvent) => {
-    setIsDragging(true);
-    setDragStart({ x: e.clientX - position.x, y: e.clientY - position.y });
-  };
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (isDragging) {
-      setPosition({
-        x: e.clientX - dragStart.x,
-        y: e.clientY - dragStart.y,
-      });
-    }
-  };
-
-  const handleMouseUp = () => {
-    setIsDragging(false);
   };
 
   const handleWheel = (e: React.WheelEvent) => {
@@ -63,13 +77,8 @@ const Location = () => {
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    e.preventDefault();
     if (e.touches.length === 1) {
-      setIsDragging(true);
-      setDragStart({
-        x: e.touches[0].clientX - position.x,
-        y: e.touches[0].clientY - position.y,
-      });
+      startDrag(e.touches[0].clientX, e.touches[0].clientY);
     } else if (e.touches.length === 2) {
       setIsDragging(false);
       const distance = getPinchDistance(e.touches);
@@ -79,14 +88,8 @@ const Location = () => {
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    if (e.touches.length === 1 && isDragging) {
-      setPosition({
-        x: e.touches[0].clientX - dragStart.x,
-        y: e.touches[0].clientY - dragStart.y,
-      });
+    if (e.touches.length === 1) {
+      moveDrag(e.touches[0].clientX, e.touches[0].clientY);
     } else if (e.touches.length === 2 && initialPinchDistance) {
       const distance = getPinchDistance(e.touches);
       const scaleChange = distance / initialPinchDistance;
@@ -99,7 +102,7 @@ const Location = () => {
   };
 
   const handleTouchEnd = () => {
-    setIsDragging(false);
+    endDrag();
     setInitialPinchDistance(null);
   };
 
@@ -156,21 +159,25 @@ const Location = () => {
 
             {/* Interactive Map Container */}
             <div
-              className="relative overflow-hidden rounded-xl border-2 border-border bg-white mx-auto h-[300px] md:h-[550px] touch-none select-none"
+              className={`relative overflow-hidden rounded-xl border-2 border-border bg-white mx-auto h-[300px] md:h-[550px] select-none ${
+                isZoomed ? "touch-none" : "touch-pan-y"
+              }`}
+              ref={containerRef}
               style={{
                 maxWidth: "780px",
-                cursor: isDragging ? "grabbing" : "grab",
+                cursor: isZoomed ? (isDragging ? "grabbing" : "grab") : "default",
               }}
-              onMouseDown={handleMouseDown}
-              onMouseMove={handleMouseMove}
-              onMouseUp={handleMouseUp}
-              onMouseLeave={handleMouseUp}
+              onMouseDown={(e) => startDrag(e.clientX, e.clientY)}
+              onMouseMove={(e) => moveDrag(e.clientX, e.clientY)}
+              onMouseUp={endDrag}
+              onMouseLeave={endDrag}
               onWheel={handleWheel}
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}
             >
               <img
+                ref={imgRef}
                 src={shahdagMap}
                 alt="Shahdag Mountain Resort Map"
                 className="absolute top-1/2 left-1/2 select-none"
@@ -186,7 +193,7 @@ const Location = () => {
             </div>
 
             <p className="text-sm text-muted-foreground mt-2 md:mt-4">
-              Drag to pan • Pinch to zoom
+              Scroll or pinch to zoom • Drag to move when zoomed in
             </p>
           </div>
 

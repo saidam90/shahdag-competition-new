@@ -23,9 +23,9 @@ const hotels = [
 
 // Rates are the same for both hotels
 const rates = [
-  { room: "single", fullBoard: "395 AZN", halfBoard: "355 AZN" },
-  { room: "double", fullBoard: "480 AZN", halfBoard: "400 AZN" },
-  { room: "triple", fullBoard: "630 AZN", halfBoard: "510 AZN" },
+  { room: "single", fullBoard: "€217", halfBoard: "€195" },
+  { room: "double", fullBoard: "€264", halfBoard: "€220" },
+  { room: "triple", fullBoard: "€347", halfBoard: "€281" },
 ];
 
 const notes =

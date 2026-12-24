@@ -79,18 +79,6 @@ const Transportation = () => {
                 Championships | ISMF World Cup 2026 as Official Transfer
                 Operator and Accreditation Supplier.
               </p>
-              <p className="text-lg mb-2">
-                Book your transfer through{" "}
-                <a
-                  href="https://events.alphaxsports.ae/event/5/transfer-service-baku-airport-shahdag-ski-resort-baku-airport"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary hover:underline font-semibold"
-                >
-                  this link
-                </a>
-                .
-              </p>
               <p className="text-lg">
                 For questions, please contact{" "}
                 <a

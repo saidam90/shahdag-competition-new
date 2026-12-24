@@ -100,7 +100,7 @@ const Accommodation = () => {
 
             <Button
               size="lg"
-              className="w-full md:w-auto bg-primary hover:bg-primary/90"
+              className="flex w-full md:w-fit mx-auto bg-primary hover:bg-primary/90"
               asChild
             >
               <a href="mailto:reservations@shahdag.az">Book accommodation</a>

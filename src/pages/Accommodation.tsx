@@ -23,9 +23,9 @@ const hotels = [
 
 // Rates are the same for both hotels
 const rates = [
-  { room: "Single", fullBoard: "395 AZN", halfBoard: "355 AZN" },
-  { room: "Double", fullBoard: "480 AZN", halfBoard: "400 AZN" },
-  { room: "Triple", fullBoard: "630 AZN", halfBoard: "510 AZN" },
+  { room: "single", fullBoard: "395 AZN", halfBoard: "355 AZN" },
+  { room: "double", fullBoard: "480 AZN", halfBoard: "400 AZN" },
+  { room: "triple", fullBoard: "630 AZN", halfBoard: "510 AZN" },
 ];
 
 const notes =
@@ -62,7 +62,7 @@ const Accommodation = () => {
           </div>
 
           <div className="p-4 sm:p-6 md:p-8">
-            <table className="w-full text-sm md:text-base mb-6">
+            <table className="w-full text-[13px] sm:text-sm md:text-base mb-6">
               <thead>
                 <tr className="border-b border-border align-bottom">
                   <th scope="col" className="py-3 pr-2 text-left font-semibold">
@@ -80,7 +80,7 @@ const Accommodation = () => {
                 {rates.map((rate) => (
                   <tr key={rate.room} className="border-b border-border">
                     <th scope="row" className="py-3 pr-2 text-left font-normal">
-                      {rate.room}
+                      Deluxe king PV/MV {rate.room} accommodation
                     </th>
                     <td className="py-3 px-2 text-right font-semibold whitespace-nowrap">
                       {rate.fullBoard}

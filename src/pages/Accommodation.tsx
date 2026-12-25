@@ -29,7 +29,7 @@ const rates = [
 ];
 
 const notes =
-  "Rates per room, per night, at either hotel\nTax: Rates include 18% VAT\nCancellation Policy: Reservations are non-refundable after 15th February. Any changes or cancellations must be made before this date.";
+  "Rates per room, per night, at either hotel. Prices are quoted in EUR. Payments should be made in Azerbaijani Manat (AZN), calculated at the official exchange rate of the Central Bank of Azerbaijan on the date of payment.\nTax: Rates include 18% VAT\nCancellation Policy: Reservations are non-refundable after 15th February. Any changes or cancellations must be made before this date.";
 
 const Accommodation = () => {
   return (
